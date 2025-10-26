@@ -1,0 +1,67 @@
+[
+  {
+    "id": "1",
+    "name": "Springbank",
+    "year": "1992",
+    "number": "#1234",
+    "series": "(112/158)",
+    "imagePath": "assets/images/bottle.png"
+  },
+  {
+    "id": "2",
+    "name": "Springbank",
+    "year": "1992",
+    "number": "#1234",
+    "series": "(112/158)",
+    "imagePath": "assets/images/bottle.png"
+  },
+  {
+    "id": "3",
+    "name": "Springbank",
+    "year": "1992",
+    "number": "#1234",
+    "series": "(112/158)",
+    "imagePath": "assets/images/bottle.png"
+  },
+  {
+    "id": "4",
+    "name": "Springbank",
+    "year": "1992",
+    "number": "#1234",
+    "series": "(112/158)",
+    "imagePath": "assets/images/bottle.png"
+  },
+  {
+    "id": "5",
+    "name": "Macallan",
+    "year": "1985",
+    "number": "#5678",
+    "series": "(45/200)",
+    "imagePath": "assets/images/bottle.png"
+  },
+  {
+    "id": "6",
+    "name": "Macallan",
+    "year": "1985",
+    "number": "#5678",
+    "series": "(45/200)",
+    "imagePath": "assets/images/bottle.png"
+  },
+  {
+    "id": "7",
+    "name": "Glenfiddich",
+    "year": "1990",
+    "number": "#9012",
+    "series": "(78/120)",
+    "imagePath": "assets/images/bottle.png"
+  },
+  {
+    "id": "8",
+    "name": "Glenfiddich",
+    "year": "1990",
+    "number": "#9012",
+    "series": "(78/120)",
+    "imagePath": "assets/images/bottle.png"
+  }
+]
+
