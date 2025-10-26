@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/bottle_detail.dart';
+import '../theme/colors.dart';
 
 class DetailsTab extends StatelessWidget {
   final BottleDetail bottle;
@@ -39,7 +40,7 @@ class DetailsTab extends StatelessWidget {
             child: Text(
               label,
               style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -49,7 +50,11 @@ class DetailsTab extends StatelessWidget {
             flex: 3,
             child: Text(
               value,
-              style: const TextStyle(color: Colors.white70, fontSize: 14),
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 14,
+              ),
             ),
           ),
         ],

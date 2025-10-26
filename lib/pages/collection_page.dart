@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../bloc/collection_bloc.dart';
 import '../bloc/collection_event.dart';
 import '../bloc/collection_state.dart';
 import '../widgets/collection_card.dart';
 import '../widgets/bottom_navigation.dart';
+import '../theme/colors.dart';
 
 class CollectionPage extends StatefulWidget {
   const CollectionPage({super.key});
@@ -23,7 +25,7 @@ class _CollectionPageState extends State<CollectionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1519),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -34,7 +36,7 @@ class _CollectionPageState extends State<CollectionPage> {
                   if (state is CollectionLoading) {
                     return const Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFF00D4AA),
+                        color: AppColors.primary,
                         strokeWidth: 3,
                       ),
                     );
@@ -48,13 +50,13 @@ class _CollectionPageState extends State<CollectionPage> {
                           const Icon(
                             Icons.error_outline,
                             size: 64,
-                            color: Colors.red,
+                            color: AppColors.error,
                           ),
                           const SizedBox(height: 16),
                           Text(
                             state.message,
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                               fontSize: 16,
                             ),
                           ),
@@ -77,7 +79,10 @@ class _CollectionPageState extends State<CollectionPage> {
                       return const Center(
                         child: Text(
                           'No items in collection',
-                          style: TextStyle(color: Colors.white, fontSize: 16),
+                          style: TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 16,
+                          ),
                         ),
                       );
                     }
@@ -89,7 +94,7 @@ class _CollectionPageState extends State<CollectionPage> {
                         );
                         await Future.delayed(const Duration(seconds: 1));
                       },
-                      color: const Color(0xFF00D4AA),
+                      color: AppColors.primary,
                       child: CustomScrollView(
                         slivers: [
                           if (state.isOffline)
@@ -98,10 +103,10 @@ class _CollectionPageState extends State<CollectionPage> {
                                 margin: const EdgeInsets.all(16),
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: Colors.orange.withValues(alpha: 0.2),
-                                  borderRadius: BorderRadius.circular(8),
+                                  color: AppColors.offlineWarningBackground,
+                                  borderRadius: BorderRadius.zero,
                                   border: Border.all(
-                                    color: Colors.orange,
+                                    color: AppColors.offlineWarningBorder,
                                     width: 1,
                                   ),
                                 ),
@@ -109,14 +114,14 @@ class _CollectionPageState extends State<CollectionPage> {
                                   children: [
                                     Icon(
                                       Icons.cloud_off,
-                                      color: Colors.orange,
+                                      color: AppColors.warning,
                                       size: 20,
                                     ),
                                     SizedBox(width: 8),
                                     Text(
                                       'Offline mode - showing cached data',
                                       style: TextStyle(
-                                        color: Colors.orange,
+                                        color: AppColors.warning,
                                         fontSize: 14,
                                       ),
                                     ),
@@ -157,7 +162,7 @@ class _CollectionPageState extends State<CollectionPage> {
           ],
         ),
       ),
-      bottomNavigationBar: const CustomBottomNavigationBar(currentIndex: 1),
+      bottomNavigationBar: CustomBottomNavigationBar(currentIndex: 1),
     );
   }
 
@@ -167,27 +172,33 @@ class _CollectionPageState extends State<CollectionPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Text(
+          Text(
             'My collection',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.5,
+            style: GoogleFonts.ebGaramond(
+              color: AppColors.textPrimary,
+              fontSize: 32,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 0,
+              height:
+                  1.25, // 40px / 32px = 1.25 (line-height in Flutter is multiplier)
             ),
           ),
           Stack(
             children: [
-              Container(
+              Padding(
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF2A2F3E),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(
-                  Icons.notifications_outlined,
-                  color: Colors.white,
-                  size: 24,
+                child: Image.asset(
+                  'images/bell.png',
+                  width: 24,
+                  height: 24,
+                  color: AppColors.textPrimary,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const Icon(
+                      Icons.notifications_outlined,
+                      color: AppColors.textPrimary,
+                      size: 24,
+                    );
+                  },
                 ),
               ),
               Positioned(
@@ -197,7 +208,7 @@ class _CollectionPageState extends State<CollectionPage> {
                   width: 8,
                   height: 8,
                   decoration: const BoxDecoration(
-                    color: Colors.red,
+                    color: AppColors.notificationBadge,
                     shape: BoxShape.circle,
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import '../pages/collection_page.dart';
+import '../theme/colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -67,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1519),
+      backgroundColor: AppColors.background,
       body: Center(
         child: FadeTransition(
           opacity: _fadeAnimation,
@@ -81,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen>
                   width: 120,
                   height: 120,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.zero,
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.3),
@@ -91,7 +92,7 @@ class _SplashScreenState extends State<SplashScreen>
                     ],
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.zero,
                     child: Image.asset(
                       'assets/images/logo.png',
                       width: 120,
@@ -100,11 +101,11 @@ class _SplashScreenState extends State<SplashScreen>
                       errorBuilder: (context, error, stackTrace) {
                         print('Error loading logo: $error');
                         return Container(
-                          color: const Color(0xFF00D4AA),
+                          color: AppColors.primary,
                           child: const Icon(
                             Icons.local_bar,
                             size: 60,
-                            color: Colors.white,
+                            color: AppColors.textPrimary,
                           ),
                         );
                       },
@@ -118,7 +119,7 @@ class _SplashScreenState extends State<SplashScreen>
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: AppColors.textPrimary.withValues(alpha: 0.9),
                     letterSpacing: 1.5,
                   ),
                 ),
@@ -128,7 +129,7 @@ class _SplashScreenState extends State<SplashScreen>
                   'Premium Spirits Collection',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Colors.white.withValues(alpha: 0.6),
+                    color: AppColors.textPrimary.withValues(alpha: 0.6),
                     letterSpacing: 0.5,
                   ),
                 ),

@@ -23,3 +23,4 @@ class FilterCollectionEvent extends CollectionEvent {
   @override
   List<Object?> get props => [query];
 }
+

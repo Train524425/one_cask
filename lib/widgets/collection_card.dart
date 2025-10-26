@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../models/collection_item.dart';
 import '../pages/bottle_detail_page.dart';
 import '../models/bottle_detail.dart';
+import '../theme/colors.dart';
 
 class CollectionCard extends StatefulWidget {
   final CollectionItem item;
@@ -71,7 +73,7 @@ class _CollectionCardState extends State<CollectionCard>
       barrierDismissible: false,
       builder: (context) => const Center(
         child: CircularProgressIndicator(
-          color: Color(0xFF00D4AA),
+          color: AppColors.primary,
           strokeWidth: 3,
         ),
       ),
@@ -178,8 +180,8 @@ class _CollectionCardState extends State<CollectionCard>
         _tapScaleAnimation == null) {
       return Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF122329),
-          borderRadius: BorderRadius.circular(16),
+          color: AppColors.cardBackground,
+          borderRadius: BorderRadius.zero,
         ),
         child: const Center(child: CircularProgressIndicator()),
       );
@@ -200,8 +202,8 @@ class _CollectionCardState extends State<CollectionCard>
             },
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF122329),
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.cardBackground,
+                borderRadius: BorderRadius.zero,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.3),
@@ -219,21 +221,21 @@ class _CollectionCardState extends State<CollectionCard>
                       width: double.infinity,
                       margin: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1A2F3E).withValues(alpha: 0.3),
-                        borderRadius: BorderRadius.circular(12),
+                        color: AppColors.surfaceTertiary.withValues(alpha: 0.3),
+                        borderRadius: BorderRadius.zero,
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.zero,
                         child: Image.asset(
                           widget.item.imagePath,
                           fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) {
                             return Container(
-                              color: const Color(0xFF3A3F4E),
+                              color: AppColors.placeholder,
                               child: const Center(
                                 child: Icon(
                                   Icons.image_not_supported,
-                                  color: Colors.white54,
+                                  color: AppColors.textTertiary,
                                   size: 48,
                                 ),
                               ),
@@ -250,10 +252,13 @@ class _CollectionCardState extends State<CollectionCard>
                       children: [
                         Text(
                           widget.item.name,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                          style: GoogleFonts.ebGaramond(
+                            color: AppColors.textPrimary,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 0,
+                            height:
+                                1.2727, // 28px / 22px = 1.2727 (line-height in Flutter is multiplier)
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -261,16 +266,20 @@ class _CollectionCardState extends State<CollectionCard>
                         const SizedBox(height: 4),
                         Text(
                           '${widget.item.year} ${widget.item.number}',
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 13,
+                          style: GoogleFonts.ebGaramond(
+                            color: AppColors.textSecondary,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 0,
+                            height:
+                                1.2727, // 28px / 22px = 1.2727 (line-height in Flutter is multiplier)
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           widget.item.series,
                           style: const TextStyle(
-                            color: Colors.white54,
+                            color: AppColors.textTertiary,
                             fontSize: 11,
                           ),
                         ),

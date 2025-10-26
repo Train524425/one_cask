@@ -46,6 +46,9 @@ dependencies:
   
   # Equatable for value comparison in BLoC
   equatable: ^2.0.5  # Simplifies state comparison in BLoC
+  
+  # Google Fonts for custom fonts
+  google_fonts: ^6.2.1  # Provides access to Google Fonts including EB Garamond
 
 dev_dependencies:
   flutter_test:
@@ -75,6 +78,7 @@ flutter:
     - assets/images/
     - assets/images/logo.png
     - assets/images/genuine-icon.png
+    - assets/images/bell.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

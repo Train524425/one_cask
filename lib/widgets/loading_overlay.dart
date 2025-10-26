@@ -58,3 +58,4 @@ class LoadingEffect extends StatelessWidget {
     );
   }
 }
+

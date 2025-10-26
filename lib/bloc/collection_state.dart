@@ -30,3 +30,4 @@ class CollectionError extends CollectionState {
   @override
   List<Object?> get props => [message];
 }
+

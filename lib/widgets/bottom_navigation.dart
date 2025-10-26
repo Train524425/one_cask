@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/colors.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   final int currentIndex;
@@ -9,7 +10,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF0B1519),
+        color: AppColors.background,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),
@@ -27,25 +28,25 @@ class CustomBottomNavigationBar extends StatelessWidget {
             children: [
               _buildNavItem(
                 context,
-                icon: Icons.qr_code_scanner,
+                imagePath: 'images/Scan.png',
                 label: 'Scan',
                 index: 0,
               ),
               _buildNavItem(
                 context,
-                icon: Icons.grid_view,
+                imagePath: 'images/SquaresFour.png',
                 label: 'Collection',
                 index: 1,
               ),
               _buildNavItem(
                 context,
-                icon: Icons.shopping_bag_outlined,
+                imagePath: 'images/bottle_icon.png',
                 label: 'Shop',
                 index: 2,
               ),
               _buildNavItem(
                 context,
-                icon: Icons.settings_outlined,
+                imagePath: 'images/GearSix.png',
                 label: 'Settings',
                 index: 3,
               ),
@@ -58,7 +59,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
 
   Widget _buildNavItem(
     BuildContext context, {
-    required IconData icon,
+    required String imagePath,
     required String label,
     required int index,
   }) {
@@ -71,16 +72,17 @@ class CustomBottomNavigationBar extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            icon,
-            color: isSelected ? const Color(0xFF00D4AA) : Colors.white54,
-            size: 24,
+          Image.asset(
+            imagePath,
+            width: 24,
+            height: 24,
+            color: isSelected ? AppColors.primary : AppColors.textTertiary,
           ),
           const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
-              color: isSelected ? const Color(0xFF00D4AA) : Colors.white54,
+              color: isSelected ? AppColors.primary : AppColors.textTertiary,
               fontSize: 12,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             ),

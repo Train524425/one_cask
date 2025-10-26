@@ -171,3 +171,4 @@ class HistoryEvent extends Equatable {
   @override
   List<Object?> get props => [label, title, description, attachments];
 }
+

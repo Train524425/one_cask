@@ -42,3 +42,4 @@ class CollectionItem extends Equatable {
   @override
   List<Object?> get props => [id, name, year, number, series, imagePath];
 }
+

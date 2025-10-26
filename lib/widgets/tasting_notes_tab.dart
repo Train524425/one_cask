@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/bottle_detail.dart';
+import '../theme/colors.dart';
 
 class TastingNotesTab extends StatelessWidget {
   final BottleDetail bottle;
@@ -34,9 +35,9 @@ class TastingNotesTab extends StatelessWidget {
     return Container(
       height: 200,
       width: double.infinity,
-      decoration: BoxDecoration(
-        color: const Color(0xFF2A2F3E),
-        borderRadius: BorderRadius.circular(12),
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceSecondary,
+        borderRadius: BorderRadius.zero,
       ),
       child: Stack(
         children: [
@@ -45,12 +46,12 @@ class TastingNotesTab extends StatelessWidget {
               width: 60,
               height: 60,
               decoration: const BoxDecoration(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.play_arrow,
-                color: Colors.black,
+                color: AppColors.textInverse,
                 size: 32,
               ),
             ),
@@ -67,7 +68,7 @@ class TastingNotesTab extends StatelessWidget {
         const Text(
           'Tasting notes',
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -75,7 +76,7 @@ class TastingNotesTab extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           'by ${bottle.tastingNotesBy}',
-          style: const TextStyle(color: Colors.white70, fontSize: 14),
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
         ),
       ],
     );
@@ -88,7 +89,7 @@ class TastingNotesTab extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            color: Colors.white,
+            color: AppColors.textPrimary,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
@@ -97,7 +98,7 @@ class TastingNotesTab extends StatelessWidget {
         Text(
           description,
           style: const TextStyle(
-            color: Colors.white70,
+            color: AppColors.textSecondary,
             fontSize: 14,
             height: 1.5,
           ),
@@ -109,9 +110,9 @@ class TastingNotesTab extends StatelessWidget {
   Widget _buildYourNotesSection() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF2A2F3E),
-        borderRadius: BorderRadius.circular(12),
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceSecondary,
+        borderRadius: BorderRadius.zero,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,13 +122,17 @@ class TastingNotesTab extends StatelessWidget {
               const Text(
                 'Your notes',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.textPrimary,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const Spacer(),
-              const Icon(Icons.arrow_back_ios, color: Colors.white70, size: 16),
+              const Icon(
+                Icons.arrow_back_ios,
+                color: AppColors.textSecondary,
+                size: 16,
+              ),
             ],
           ),
           const SizedBox(height: 16),

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
+import 'package:google_fonts/google_fonts.dart';
 import '../models/bottle_detail.dart';
 import '../widgets/detail_tabs.dart';
 import '../widgets/details_tab.dart';
 import '../widgets/tasting_notes_tab.dart';
 import '../widgets/history_tab.dart';
+import '../theme/colors.dart';
 
 class BottleDetailPage extends StatefulWidget {
   final BottleDetail bottle;
@@ -52,7 +54,7 @@ class _BottleDetailPageState extends State<BottleDetailPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1519),
+      backgroundColor: AppColors.background,
       body: Stack(
         children: [
           // Background - use custom background if provided, otherwise use detail_background.png
@@ -96,7 +98,7 @@ class _BottleDetailPageState extends State<BottleDetailPage>
           const Text(
             'Genesis Collection',
             style: TextStyle(
-              color: Colors.white,
+              color: AppColors.textPrimary,
               fontSize: 18,
               fontWeight: FontWeight.w600,
             ),
@@ -104,12 +106,17 @@ class _BottleDetailPageState extends State<BottleDetailPage>
           GestureDetector(
             onTap: () => Navigator.of(context).pop(),
             child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFF2A2F3E),
-                borderRadius: BorderRadius.circular(8),
+              width: 36,
+              height: 36,
+              decoration: const BoxDecoration(
+                color: Color(0xFF0B1519),
+                shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.close, color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.close,
+                color: AppColors.textPrimary,
+                size: 20,
+              ),
             ),
           ),
         ],
@@ -129,14 +136,14 @@ class _BottleDetailPageState extends State<BottleDetailPage>
           errorBuilder: (context, error, stackTrace) {
             return Container(
               height: 230,
-              decoration: BoxDecoration(
-                color: const Color(0xFF3A3F4E),
-                borderRadius: BorderRadius.circular(8),
+              decoration: const BoxDecoration(
+                color: AppColors.placeholder,
+                borderRadius: BorderRadius.zero,
               ),
               child: const Center(
                 child: Icon(
                   Icons.image_not_supported,
-                  color: Colors.white54,
+                  color: AppColors.textTertiary,
                   size: 48,
                 ),
               ),
@@ -150,12 +157,9 @@ class _BottleDetailPageState extends State<BottleDetailPage>
   Widget _buildDetailsCard() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: BoxDecoration(
-        color: const Color(0xFF122329),
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.zero,
       ),
       child: Column(
         children: [
@@ -167,27 +171,34 @@ class _BottleDetailPageState extends State<BottleDetailPage>
               children: [
                 Text(
                   'Bottle ${widget.bottle.series}',
-                  style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 14,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 RichText(
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: widget.bottle.name.split(' ')[0],
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                        text: widget.bottle.name,
+                        style: GoogleFonts.ebGaramond(
+                          color: AppColors.textPrimary,
+                          fontSize: 32,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 0,
+                          height: 1.25, // 40px / 32px = 1.25
                         ),
                       ),
+                      const TextSpan(text: ' '),
                       TextSpan(
-                        text:
-                            ' ${widget.bottle.name.split(' ').skip(1).join(' ')}',
-                        style: const TextStyle(
-                          color: Color(0xFFFFD700),
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                        text: '${widget.bottle.ageStatement} old',
+                        style: GoogleFonts.ebGaramond(
+                          color: AppColors.accent,
+                          fontSize: 32,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 0,
+                          height: 1.25, // 40px / 32px = 1.25
                         ),
                       ),
                     ],
@@ -197,7 +208,7 @@ class _BottleDetailPageState extends State<BottleDetailPage>
                 Text(
                   widget.bottle.number,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
@@ -239,9 +250,9 @@ class _BottleDetailPageState extends State<BottleDetailPage>
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF2A2F3E),
-        borderRadius: BorderRadius.circular(12),
+      decoration: const BoxDecoration(
+        color: Color(0xFF0B1519),
+        borderRadius: BorderRadius.zero,
       ),
       child: Row(
         children: [
@@ -254,7 +265,7 @@ class _BottleDetailPageState extends State<BottleDetailPage>
                 width: 12,
                 height: 12,
                 decoration: const BoxDecoration(
-                  color: Colors.orange,
+                  color: AppColors.warning,
                   shape: BoxShape.circle,
                 ),
               );
@@ -263,12 +274,12 @@ class _BottleDetailPageState extends State<BottleDetailPage>
           const SizedBox(width: 8),
           const Text(
             'Genuine Bottle (Unopened)',
-            style: TextStyle(color: Colors.white, fontSize: 14),
+            style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
           ),
           const Spacer(),
           const Icon(
             Icons.keyboard_arrow_down,
-            color: Color(0xFFFFD700),
+            color: AppColors.accent,
             size: 20,
           ),
         ],
@@ -284,8 +295,8 @@ class _BottleDetailPageState extends State<BottleDetailPage>
           // TODO: Add to collection logic
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFFFD700),
-          foregroundColor: Colors.black,
+          backgroundColor: AppColors.accent,
+          foregroundColor: AppColors.textInverse,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -293,9 +304,14 @@ class _BottleDetailPageState extends State<BottleDetailPage>
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         ),
         icon: const Icon(Icons.add, size: 20),
-        label: const Text(
+        label: Text(
           'Add to my collection',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          style: GoogleFonts.ebGaramond(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.001, // 0.1%
+            height: 1.5, // 24px / 16px = 1.5
+          ),
         ),
       ),
     );
@@ -306,7 +322,7 @@ class BackgroundWavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF1A2F4F).withValues(alpha: 0.15)
+      ..color = AppColors.surfaceTertiary.withValues(alpha: 0.15)
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
 
@@ -337,7 +353,7 @@ class BackgroundWavePainter extends CustomPainter {
 
       // Very subtle opacity
       final opacity = (1.0 - (i / lineCount)) * 0.1;
-      paint.color = const Color(0xFF1A2F4F).withValues(alpha: opacity);
+      paint.color = AppColors.surfaceTertiary.withValues(alpha: opacity);
 
       canvas.drawPath(path, paint);
     }
